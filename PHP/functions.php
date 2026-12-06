@@ -184,3 +184,20 @@ function strpos_all($haystack, $needle) {
 function sign($value){
     return $value <=> 0;
 }
+
+function variations(array $array, int $size): array
+{
+    if ($size == 0) {
+        return [[]];
+    }
+
+    $result = [];
+
+    foreach ($array as $value) {
+        foreach (variations($array, $size - 1) as $variation) {
+            $result[] = [$value, ...$variation];
+        }
+    }
+
+    return $result;
+}
