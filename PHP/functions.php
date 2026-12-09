@@ -201,3 +201,53 @@ function variations(array $array, int $size): array
 
     return $result;
 }
+
+function gaussJordan($matrix, $variables) {
+    $rows = count($matrix);
+    $pivotRow = 0;
+    $pivots = [];
+    
+    for ($column = 0; $column < $variables; $column++) {
+        $selectedRow = null;
+        $pivots[$column] = $pivotRow;
+        
+        for ($row = $pivotRow; $row < $rows; $row++) {
+            if (abs($matrix[$row][$column]) > 1e-10) {
+                $selectedRow = $row;
+                break;
+            }
+        }
+        
+        if ($selectedRow === null) {
+            continue;
+        }
+        
+        [$matrix[$pivotRow], $matrix[$selectedRow]] =
+            [$matrix[$selectedRow], $matrix[$pivotRow]];
+        
+        $pivot = $matrix[$pivotRow][$column];
+        
+        for ($j = 0; $j <= $variables; $j++) {
+            $matrix[$pivotRow][$j] /= $pivot;
+        }
+        
+        for ($row = 0; $row < $rows; $row++) {
+            if ($row === $pivotRow) {
+                continue;
+            }
+            
+            $factor = $matrix[$row][$column];
+            
+            for ($j = 0; $j <= $variables; $j++) {
+                $matrix[$row][$j] -= $factor * $matrix[$pivotRow][$j];
+            }
+        }
+        
+        $pivotRow++;
+    }
+    
+    return [
+        'matrix' => $matrix,
+        'pivots' => $pivots
+    ];
+}
