@@ -80,7 +80,6 @@ function calculateSteps($region) {
         return 0;
     }
     
-    // Distancias mínimas desde cualquier refugio
     $distances = array_fill(0, $rows * $columns, PHP_INT_MAX);
     $queue = new SplQueue();
     
@@ -126,7 +125,6 @@ function calculateSteps($region) {
         }
     }
     
-    // A*
     $queue = new SplPriorityQueue();
     $queue->setExtractFlags(SplPriorityQueue::EXTR_DATA);
     
