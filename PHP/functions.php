@@ -251,3 +251,76 @@ function gaussJordan($matrix, $variables) {
         'pivots' => $pivots
     ];
 }
+
+function mod($a, $m) {
+    return (($a % $m) + $m) % $m;
+}
+
+function mulMod($a, $b, $m) {
+    $result = 0;
+    
+    while ($b > 0) {
+        if ($b % 2 == 1) {
+            $result = ($result + $a) % $m;
+        }
+        
+        $a = ($a * 2) % $m;
+        $b = intdiv($b, 2);
+    }
+    
+    return $result;
+}
+
+function invMod($a, $m) {
+    $t = 0;
+    $newT = 1;
+    
+    $r = $m;
+    $newR = mod($a, $m);
+    
+    while ($newR != 0) {
+        $q = intdiv($r, $newR);
+        
+        $aux = $t - $q * $newT;
+        $t = $newT;
+        $newT = $aux;
+        
+        $aux = $r - $q * $newR;
+        $r = $newR;
+        $newR = $aux;
+    }
+    
+    if ($r != 1) {
+        return false;
+    }
+    
+    return mod($t, $m);
+}
+
+function compose($f, $g, $m) {
+    return [
+        'a' => mulMod($g['a'], $f['a'], $m),
+        'b' => mod(
+            mulMod($g['a'], $f['b'], $m) + $g['b'],
+            $m
+        )
+    ];
+}
+
+function power($f, $n, $m) {
+    $result = [
+        'a' => 1,
+        'b' => 0
+    ];
+    
+    while ($n > 0) {
+        if ($n % 2 == 1) {
+            $result = compose($result, $f, $m);
+        }
+        
+        $f = compose($f, $f, $m);
+        $n = intdiv($n, 2);
+    }
+    
+    return $result;
+}
