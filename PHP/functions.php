@@ -202,6 +202,25 @@ function variations(array $array, int $size): array
     return $result;
 }
 
+function variationsWithoutRepeat(array $array, int $size): array
+{
+    $array = array_values($array);
+    
+    if ($size == 0) {
+        return [[]];
+    }
+    
+    $result = [];
+    
+    foreach ($array as $key => $value) {
+        foreach (variationsWithoutRepeat(array_slice($array, $key + 1), $size - 1) as $variation) {
+            $result[] = [$value, ...$variation];
+        }
+    }
+    
+    return $result;
+}
+
 function gaussJordan($matrix, $variables) {
     $rows = count($matrix);
     $pivotRow = 0;
